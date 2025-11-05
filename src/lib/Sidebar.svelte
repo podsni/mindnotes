@@ -303,9 +303,10 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: transform 0.3s ease, width 0.3s ease, background-color 0.3s;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease, background-color 0.3s;
     position: relative;
     touch-action: pan-y; /* Allow vertical scrolling */
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
   }
 
   .sidebar.dragging {
@@ -358,17 +359,22 @@
   }
 
   .sidebar-header {
-    padding: 1rem;
+    padding: 1.25rem 1rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: linear-gradient(to bottom, var(--bg-color), var(--card-bg));
   }
 
   .sidebar-header h1 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-color), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .header-actions {
@@ -380,18 +386,25 @@
 
 
   .btn-new {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
     border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: background 0.2s;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 122, 204, 0.3);
   }
 
   .btn-new:hover {
-    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.4);
+  }
+
+  .btn-new:active {
+    transform: translateY(0);
   }
 
   .toolbar {
@@ -406,38 +419,54 @@
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     color: var(--text-color);
-    padding: 0.4rem 0.75rem;
-    border-radius: 4px;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 0.85rem;
-    transition: all 0.2s;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .btn-tool:hover {
     background: var(--hover-bg);
     border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-tool:active {
+    transform: translateY(0);
   }
 
   .search-box {
     padding: 1rem;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .search-box input {
     width: 100%;
-    padding: 0.5rem;
+    padding: 0.65rem 0.85rem;
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
     color: var(--text-color);
     font-size: 0.9rem;
-    transition: background-color 0.3s, border-color 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .search-box input:focus {
     outline: none;
     border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .search-box input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
   }
 
   .notes-list {
@@ -482,21 +511,24 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.75rem;
+    padding: 0.85rem;
     margin-bottom: 0.5rem;
     background: var(--card-bg);
-    border-radius: 6px;
-    border: 1px solid transparent;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     color: inherit;
     position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 
   :global(.note-item:hover) {
     background: var(--hover-bg);
     border-color: var(--primary-color);
+    transform: translateX(4px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
   }
 
   :global(.note-item.active) {
@@ -507,6 +539,7 @@
   :global(.note-item.pinned) {
     background: var(--pinned-bg);
     border-color: var(--primary-color);
+    box-shadow: 0 2px 6px rgba(0, 122, 204, 0.15);
   }
 
   .note-content {
@@ -581,23 +614,30 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
     font-size: 1rem;
-    transition: all 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     flex-shrink: 0;
   }
 
   .btn-pin-note:hover {
     background: var(--primary-color);
     color: white;
-    transform: scale(1.1);
+    transform: scale(1.15) rotate(-12deg);
+    box-shadow: 0 2px 8px rgba(0, 122, 204, 0.3);
   }
 
   .btn-delete-note:hover {
     background: #ff4444;
     color: white;
-    transform: scale(1.1);
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+  }
+
+  .btn-pin-note:active,
+  .btn-delete-note:active {
+    transform: scale(1.05);
   }
 
   /* Always show action buttons on mobile */
