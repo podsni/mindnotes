@@ -3,7 +3,6 @@
   import { notesStore, uiStore } from './store.svelte'
   import { router } from './router'
   import VirtualList from 'svelte-virtual-list'
-  import Settings from './Settings.svelte'
 
   let searchInput = $state('')
   let touchStartX = $state(0)
@@ -184,9 +183,6 @@
       />
     </label>
   </div>
-
-  <!-- Settings (Theme, Font, Export/Import) -->
-  <Settings />
 
   <div class="search-box">
     <input
