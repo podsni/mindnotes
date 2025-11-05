@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import Sidebar from './lib/Sidebar.svelte'
+  import RightSidebar from './lib/RightSidebar.svelte'
   import Editor from './lib/Editor.svelte'
   import Home from './lib/Home.svelte'
   import OfflineIndicator from './lib/OfflineIndicator.svelte'
@@ -73,7 +74,8 @@
 
 <div class="app">
   <Sidebar />
-  
+  <RightSidebar />
+
   <!-- Toggle Button (compact & smart positioning) -->
   <button 
     class="sidebar-toggle" 
