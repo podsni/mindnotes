@@ -860,32 +860,55 @@ button:active {
 /* Better touch targets on mobile */
 @media (max-width: 768px) {
   button {
-    min-height: 44px;
-    min-width: 44px;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
   }
 
   input,
   textarea,
   select {
     font-size: 16px !important; /* Prevent zoom on iOS */
+    padding: 0.875rem 1rem !important;
   }
 
   /* Improve tap targets */
   a,
   button,
   [role="button"] {
-    -webkit-tap-highlight-color: rgba(0, 122, 204, 0.2);
+    -webkit-tap-highlight-color: rgba(0, 122, 204, 0.15);
+    touch-action: manipulation;
   }
 
   /* Better spacing on mobile */
   .sidebar-header {
-    padding: 1rem !important;
+    padding: 1.25rem 1rem !important;
   }
 
   /* Optimize touch scrolling */
   .notes-list,
   .content-textarea {
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Prevent pull-to-refresh interference */
+  body {
+    overscroll-behavior-y: contain;
+  }
+
+  /* Enhanced mobile interactions */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Better focus states for mobile */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
   }
 }
 
@@ -896,16 +919,49 @@ button:active {
   }
 
   .sidebar {
-    width: 90% !important;
-    max-width: 300px !important;
+    width: 92% !important;
+    max-width: 100% !important;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0.7rem 1.1rem;
+  }
+
+  .sidebar-header h1 {
+    font-size: 1.15rem !important;
   }
 }
 
 /* Landscape mobile */
 @media (max-width: 896px) and (orientation: landscape) {
   .sidebar {
-    width: 60% !important;
-    max-width: 320px !important;
+    width: 65% !important;
+    max-width: 360px !important;
+  }
+
+  .sidebar-header {
+    min-height: 60px !important;
+    padding: 1rem !important;
+  }
+}
+
+/* Tablet specific optimizations */
+@media (min-width: 600px) and (max-width: 1024px) {
+  button {
+    min-height: 46px;
+    padding: 0.7rem 1.2rem;
+  }
+
+  .sidebar {
+    width: 320px !important;
+  }
+}
+
+/* Ultra-wide mobile screens */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .sidebar {
+    width: 380px !important;
   }
 }
 

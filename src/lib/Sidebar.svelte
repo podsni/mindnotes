@@ -299,10 +299,18 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease, background-color 0.3s;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease, background-color 0.3s;
     position: relative;
     touch-action: pan-y; /* Allow vertical scrolling */
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Enhanced mobile animation */
+  @media (max-width: 768px) {
+    .sidebar {
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+    }
   }
 
   .sidebar.dragging {
@@ -346,31 +354,62 @@
     }
   }
 
-  /* Mobile: Full overlay drawer */
+  /* Mobile: Full overlay drawer with improved UX */
   @media (max-width: 600px) {
     .sidebar {
-      width: 85%;
-      max-width: 320px;
+      width: 88%;
+      max-width: 340px;
+    }
+
+    .sidebar.open {
+      box-shadow: 6px 0 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  /* Very small screens */
+  @media (max-width: 380px) {
+    .sidebar {
+      width: 92%;
+      max-width: 100%;
     }
   }
 
   .sidebar-header {
-    padding: 1.25rem 1rem;
-    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem 1.25rem;
+    border-bottom: 2px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: linear-gradient(to bottom, var(--bg-color), var(--card-bg));
+    min-height: 70px;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar-header {
+      padding: 1.25rem 1rem;
+      min-height: 65px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
   }
 
   .sidebar-header h1 {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     margin: 0;
     font-weight: 700;
     background: linear-gradient(135deg, var(--text-color), var(--primary-color));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar-header h1 {
+      font-size: 1.25rem;
+    }
   }
 
   .header-actions {
@@ -385,18 +424,28 @@
     background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
     border: none;
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.925rem;
     font-weight: 600;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 122, 204, 0.3);
+    box-shadow: 0 3px 10px rgba(0, 122, 204, 0.35);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .btn-new {
+      padding: 0.7rem 1.3rem;
+      font-size: 0.95rem;
+      min-height: 44px;
+      border-radius: 12px;
+    }
   }
 
   .btn-new:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 122, 204, 0.45);
   }
 
   .btn-new:active {
@@ -404,25 +453,41 @@
   }
 
   .toolbar {
-    padding: 0.75rem 1rem;
+    padding: 0.875rem 1.25rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
-    gap: 0.5rem;
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 768px) {
+    .toolbar {
+      padding: 1rem;
+      gap: 0.75rem;
+    }
   }
 
   .btn-tool {
     flex: 1;
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
+    border: 1.5px solid var(--border-color);
     color: var(--text-color);
-    padding: 0.5rem 0.85rem;
-    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 500;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .btn-tool {
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      min-height: 44px;
+      border-radius: 10px;
+    }
   }
 
   .btn-tool:hover {
@@ -437,20 +502,35 @@
   }
 
   .search-box {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--border-color);
+  }
+
+  @media (max-width: 768px) {
+    .search-box {
+      padding: 1rem;
+    }
   }
 
   .search-box input {
     width: 100%;
-    padding: 0.65rem 0.85rem;
+    padding: 0.75rem 1rem;
     background: var(--card-bg);
-    border: 1.5px solid var(--border-color);
-    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
     color: var(--text-color);
-    font-size: 0.9rem;
+    font-size: 0.925rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .search-box input {
+      padding: 0.85rem 1.1rem;
+      font-size: 1rem;
+      min-height: 48px;
+      border-radius: 12px;
+    }
   }
 
   .search-box input:focus {
@@ -506,18 +586,27 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.85rem;
-    margin-bottom: 0.5rem;
+    gap: 0.625rem;
+    padding: 1rem;
+    margin-bottom: 0.625rem;
     background: var(--card-bg);
-    border-radius: 8px;
-    border: 1.5px solid transparent;
+    border-radius: 10px;
+    border: 2px solid transparent;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     color: inherit;
     position: relative;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    :global(.note-item) {
+      padding: 1.1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 12px;
+      min-height: 80px;
+    }
   }
 
   :global(.note-item:hover) {
@@ -610,11 +699,22 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    padding: 0.35rem 0.6rem;
-    border-radius: 6px;
-    font-size: 1rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .btn-pin-note,
+    .btn-delete-note {
+      padding: 0.5rem 0.75rem;
+      font-size: 1.15rem;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+    }
   }
 
   .btn-pin-note:hover {
