@@ -303,6 +303,18 @@
   .google-drive-sync {
     border-top: 1px solid var(--border-color, #e5e7eb);
     padding: 1.5rem 0;
+    animation: fadeIn 0.4s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .sync-header {
@@ -355,21 +367,27 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.85rem 1.75rem;
     background: white;
-    border: 1px solid #dadce0;
-    border-radius: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border: 1.5px solid #dadce0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: #3c4043;
     cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
   .btn-google-signin:hover:not(:disabled) {
     background: #f8f9fa;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: #4285F4;
+  }
+
+  .btn-google-signin:active:not(:disabled) {
+    transform: translateY(0);
   }
 
   .btn-google-signin:disabled {
@@ -386,11 +404,17 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem;
-    background: var(--bg-secondary, #f9fafb);
-    border-radius: 0.5rem;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, var(--bg-secondary, #f9fafb), var(--bg-primary, white));
+    border-radius: 12px;
     margin-bottom: 1rem;
-    border: 1px solid var(--border-color, #e5e7eb);
+    border: 1.5px solid var(--border-color, #e5e7eb);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .user-info-header:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
   .user-info {
@@ -474,33 +498,43 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    gap: 0.6rem;
+    padding: 0.85rem 1.2rem;
+    border: 1.5px solid var(--border-color, #e5e7eb);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
   .btn-sync.backup {
-    background: var(--primary-color, #3b82f6);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: white;
-    border-color: var(--primary-color, #3b82f6);
+    border-color: transparent;
   }
 
   .btn-sync.backup:hover:not(:disabled) {
-    background: var(--primary-hover, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
   }
 
   .btn-sync.restore {
     background: white;
     color: var(--text-primary, #111827);
+    border-color: var(--border-color, #e5e7eb);
   }
 
   .btn-sync.restore:hover:not(:disabled) {
     background: var(--bg-secondary, #f9fafb);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+  }
+
+  .btn-sync:active:not(:disabled) {
+    transform: translateY(0);
   }
 
   .btn-sync:disabled {
@@ -577,6 +611,22 @@
   @media (max-width: 640px) {
     .sync-actions {
       grid-template-columns: 1fr;
+    }
+
+    .user-info-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .btn-logout {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-sync {
+      width: 100%;
+      padding: 1rem 1.2rem;
     }
   }
 </style>

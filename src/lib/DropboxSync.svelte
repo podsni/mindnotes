@@ -254,8 +254,20 @@
 <style>
   .dropbox-sync {
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: 12px;
     background: var(--bg-secondary);
+    animation: fadeIn 0.4s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .section-header {
@@ -330,20 +342,26 @@
   .btn-primary {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: #0061ff;
+    gap: 0.6rem;
+    padding: 0.85rem 1.75rem;
+    background: linear-gradient(135deg, #0061ff, #0052d9);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 97, 255, 0.25);
   }
 
   .btn-primary:hover {
-    background: #0052d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 97, 255, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
   }
 
   .btn-icon {
@@ -361,10 +379,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem;
-    background: var(--bg-primary);
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .user-info:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
   .user-details {
@@ -384,20 +408,26 @@
   .btn-logout {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
-    background: #ef4444;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 8px;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
   }
 
   .btn-logout:hover {
-    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+  }
+
+  .btn-logout:active {
+    transform: translateY(0);
   }
 
   .icon-small {
@@ -426,32 +456,39 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
+    gap: 0.6rem;
+    padding: 0.85rem 1.2rem;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   }
 
   .btn-backup {
-    background: #0061ff;
+    background: linear-gradient(135deg, #0061ff, #0052d9);
     color: white;
   }
 
   .btn-backup:hover:not(:disabled) {
-    background: #0052d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 97, 255, 0.3);
   }
 
   .btn-restore {
-    background: #22c55e;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
     color: white;
   }
 
   .btn-restore:hover:not(:disabled) {
-    background: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  }
+
+  .btn-action:active:not(:disabled) {
+    transform: translateY(0);
   }
 
   .btn-action:disabled {
@@ -515,6 +552,8 @@
 
     .btn-action {
       width: 100%;
+      min-width: auto;
+      padding: 1rem 1.2rem;
     }
 
     .user-info {
@@ -524,6 +563,11 @@
     }
 
     .btn-logout {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary {
       width: 100%;
       justify-content: center;
     }
